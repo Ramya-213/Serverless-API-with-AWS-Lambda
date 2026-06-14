@@ -1,0 +1,120 @@
+/* PROJECT 3: Serverless API Tester - Stylesheet */
+:root {
+  --bg: #0f0f14; --surface: #16161f; --surface2: #1e1e2e;
+  --accent: #89b4fa; --green: #a6e3a1; --red: #f38ba8;
+  --yellow: #f9e2af; --text: #cdd6f4; --muted: #6c7086;
+  --border: rgba(137,180,250,0.15); --radius: 10px;
+  --font: 'IBM Plex Sans', sans-serif; --mono: 'IBM Plex Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; }
+
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 5%; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-family: var(--mono); font-size: 1.3rem; font-weight: 600; }
+.logo span { color: var(--accent); }
+.stack-pills { display: flex; gap: 0.5rem; }
+.stack-pills span {
+  background: rgba(137,180,250,0.1); border: 1px solid var(--border);
+  padding: 0.25rem 0.8rem; border-radius: 50px; font-size: 0.75rem; color: var(--accent);
+}
+
+main { padding: 2rem 5%; }
+
+.config-bar {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem 1.5rem; margin-bottom: 1.5rem;
+}
+.config-bar label { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.config-bar input {
+  flex: 1; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text); font-family: var(--mono);
+  font-size: 0.82rem; padding: 0.5rem 0.8rem; outline: none; min-width: 200px;
+}
+.config-bar button {
+  background: var(--accent); color: #1e1e2e;
+  border: none; border-radius: 6px; padding: 0.5rem 1.2rem;
+  font-family: var(--font); font-weight: 600; cursor: pointer;
+}
+
+.layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+@media (max-width: 768px) { .layout { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+}
+.panel h2 { font-size: 0.9rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+.panel input, .panel textarea, .panel select {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text); font-family: var(--font);
+  padding: 0.6rem 0.8rem; margin-bottom: 0.8rem; outline: none;
+  transition: border-color 0.2s; font-size: 0.9rem;
+}
+.panel input:focus, .panel textarea:focus { border-color: var(--accent); }
+.panel textarea { resize: vertical; }
+.panel select { cursor: pointer; }
+.panel option { background: var(--surface2); }
+
+button[class^="btn-"] {
+  width: 100%; border: none; border-radius: 6px; padding: 0.75rem;
+  font-family: var(--mono); font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-create { background: var(--green); color: #1e1e2e; }
+.btn-update { background: var(--yellow); color: #1e1e2e; }
+.btn-delete { background: var(--red); color: #1e1e2e; }
+.btn-refresh { background: transparent; border: 1px solid var(--border) !important; color: var(--accent); width: auto; padding: 0.4rem 1rem !important; }
+
+.list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.list-header h2 { margin-bottom: 0; }
+
+#todoList { display: flex; flex-direction: column; gap: 0.8rem; max-height: 500px; overflow-y: auto; }
+.todo-item {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1rem;
+  border-left: 3px solid var(--muted);
+}
+.todo-item.priority-high { border-left-color: var(--red); }
+.todo-item.priority-medium { border-left-color: var(--yellow); }
+.todo-item.priority-low { border-left-color: var(--green); }
+.todo-item .todo-title { font-weight: 600; margin-bottom: 0.3rem; }
+.todo-item .todo-meta { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); }
+.todo-item .todo-id { font-size: 0.72rem; color: var(--muted); margin-top: 0.4rem; word-break: break-all; }
+.status-badge {
+  display: inline-block; font-size: 0.7rem; padding: 0.2rem 0.6rem;
+  border-radius: 50px; margin-left: 0.5rem; font-weight: 600;
+}
+.status-pending { background: rgba(249,226,175,0.15); color: var(--yellow); }
+.status-in-progress { background: rgba(137,180,250,0.15); color: var(--accent); }
+.status-done { background: rgba(166,227,161,0.15); color: var(--green); }
+.empty { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 2rem; }
+
+/* Response log */
+.response-panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.response-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.8rem 1.5rem; border-bottom: 1px solid var(--border);
+}
+.response-header h3 { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.response-header button {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); padding: 0.3rem 0.8rem; border-radius: 4px;
+  cursor: pointer; font-size: 0.8rem;
+}
+.log-area {
+  padding: 1.2rem 1.5rem; font-family: var(--mono); font-size: 0.8rem;
+  max-height: 250px; overflow-y: auto; line-height: 1.8;
+}
+.muted { color: var(--muted); }
+.log-entry { margin-bottom: 0.5rem; }
+.log-entry .method { font-weight: 600; }
+.log-entry .success { color: var(--green); }
+.log-entry .error { color: var(--red); }

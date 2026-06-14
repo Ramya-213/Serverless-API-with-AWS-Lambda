@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    PROJECT 3: Serverless API – Interactive API Tester
+    CodTech Cloud Computing Internship
+    Tests your AWS Lambda + DynamoDB + API Gateway REST API
+  -->
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Serverless Todo API | AWS Lambda + DynamoDB</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <div class="logo">λ <span>Serverless API</span></div>
+    <div class="stack-pills">
+      <span>Lambda</span><span>DynamoDB</span><span>API Gateway</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- API Config -->
+    <div class="config-bar">
+      <label>API Base URL:</label>
+      <input type="text" id="apiBase" placeholder="https://YOUR_ID.execute-api.us-east-1.amazonaws.com/prod" />
+      <button onclick="saveConfig()">Set URL</button>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: Add Todo -->
+      <div class="panel">
+        <h2>➕ Create Todo</h2>
+        <input type="text" id="newTitle" placeholder="Todo title *"/>
+        <textarea id="newDesc" placeholder="Description (optional)" rows="3"></textarea>
+        <select id="newPriority">
+          <option value="low">Priority: Low</option>
+          <option value="medium" selected>Priority: Medium</option>
+          <option value="high">Priority: High</option>
+        </select>
+        <button class="btn-create" onclick="createTodo()">POST /todos</button>
+
+        <h2 style="margin-top:2rem">✏️ Update Todo</h2>
+        <input type="text" id="updateId" placeholder="Todo ID"/>
+        <select id="updateStatus">
+          <option value="pending">Status: Pending</option>
+          <option value="in-progress">Status: In Progress</option>
+          <option value="done">Status: Done</option>
+        </select>
+        <button class="btn-update" onclick="updateTodo()">PUT /todos/{id}</button>
+
+        <h2 style="margin-top:2rem">🗑️ Delete Todo</h2>
+        <input type="text" id="deleteId" placeholder="Todo ID to delete"/>
+        <button class="btn-delete" onclick="deleteTodo()">DELETE /todos/{id}</button>
+      </div>
+
+      <!-- RIGHT: Todo List -->
+      <div class="panel">
+        <div class="list-header">
+          <h2>📋 All Todos</h2>
+          <button class="btn-refresh" onclick="loadTodos()">↻ Refresh</button>
+        </div>
+        <div id="todoList"><div class="empty">Click Refresh to load todos from DynamoDB</div></div>
+      </div>
+    </div>
+
+    <!-- Response Log -->
+    <div class="response-panel">
+      <div class="response-header">
+        <h3>API Response Log</h3>
+        <button onclick="clearLog()">Clear</button>
+      </div>
+      <div id="responseLog" class="log-area"><span class="muted">// AWS API responses will appear here...</span></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
